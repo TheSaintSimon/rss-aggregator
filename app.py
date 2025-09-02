@@ -73,7 +73,7 @@ def remove_source(url: str):
 
 """ All sources feed ordered by date with simple pagination """
 @app.get("/items")
-def get_items(limit: int = DEFAULT_LIMIT, page: int = 0,):
+def get_items(limit: int = DEFAULT_LIMIT, page: int = 1):
 
     # avoid negative limit or page
     if limit < 1: limit = 1
@@ -87,7 +87,7 @@ def get_items(limit: int = DEFAULT_LIMIT, page: int = 0,):
         try:
             all_items.extend(parse_feed(src , per_source_limit=limit))
         except Exception as e:
-            errors.append({"url": src .get("url"), "error": str(e)})
+            errors.append({"url": src.get("url"), "error": str(e)})
 
     # order by parsed date - none go to the end
     all_items.sort(key=lambda x: (x.get("_parsed") is None, x.get("_parsed")), reverse=True)
